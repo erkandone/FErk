@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4. Yılımız 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.panda {
+    width: 220px;
+    margin: 30px auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+.heart {
+    font-size: 40px;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+    background: #ff6b81;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🌙 Bugün 4. Yılımız</h1>
+
+<p>
+Biliyorum…  
+Son günler sessiz geçti.  
+Ama hislerim hiç susmadı.
+</p>
+
+<img class="panda" src="https://i.imgur.com/7yUvePI.png" alt="Panda">
+
+<p>
+4 yıldır hayatımda olduğun için  
+her gün şükrediyorum.  
+Uzak olabiliriz ama  
+kalbim hâlâ senin yanında.
+</p>
+
+<button onclick="showLove()">Buna bas 🤍</button>
+
+<div id="love" class="hidden">
+    <p style="margin-top:25px;">
+    Kırıldıysan özür dilerim.  
+    Seni üzmek hiç istemedim.  
+    </p>
+
+    <h2>Seni çok seviyorum</h2>
+    <div class="heart">❤️</div>
+</div>
+
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("love").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
