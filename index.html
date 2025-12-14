@@ -3,110 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>4. Yılımız 🤍</title>
+<title>4. Yılımız Kutlu Olsun 🤍</title>
 
 <style>
 body {
     margin: 0;
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
-    color: white;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+    overflow: hidden;
     text-align: center;
-    overflow-x: hidden;
-}
-
-.container {
-    padding: 30px 20px;
+    color: #fff;
 }
 
 h1 {
-    font-size: 2.2em;
-    margin-bottom: 10px;
+    margin-top: 60px;
+    font-size: 2.3em;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 p {
     font-size: 1.1em;
-    line-height: 1.6;
-}
-
-.panda {
-    width: 220px;
-    margin: 30px auto;
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-    100% { transform: translateY(0); }
-}
-
-.heart {
-    font-size: 40px;
-    animation: pulse 1.2s infinite;
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
+    margin: 15px 20px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
 button {
-    margin-top: 25px;
-    padding: 12px 25px;
-    font-size: 1em;
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 1.1em;
     border: none;
-    border-radius: 25px;
-    background: #ff6b81;
+    border-radius: 40px;
+    background: #ff4b6e;
     color: white;
     cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
 }
 
-.hidden {
+button:active {
+    transform: scale(0.95);
+}
+
+#celebration {
     display: none;
+    margin-top: 25px;
+    animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* PANDA ANİMASYONU */
+.panda {
+    position: absolute;
+    font-size: 42px;
+    animation: fly linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* KALP PATLAMASI */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: pop 2s ease-out forwards;
+}
+
+@keyframes pop {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<h1>🌙 Bugün 4. Yılımız</h1>
-
+<h1>🌙 15 Aralık</h1>
 <p>
-Biliyorum…  
-Son günler sessiz geçti.  
-Ama hislerim hiç susmadı.
+3 yılı geride bırakıp<br>
+4. yılımıza girdiğimiz bu gecede<br>
+kalbim hâlâ seninle…
 </p>
 
-<img class="panda" src="https://i.imgur.com/7yUvePI.png" alt="Panda">
+<button onclick="startLove()">Buna bas 🐼🤍</button>
 
-<p>
-4 yıldır hayatımda olduğun için  
-her gün şükrediyorum.  
-Uzak olabiliriz ama  
-kalbim hâlâ senin yanında.
-</p>
-
-<button onclick="showLove()">Buna bas 🤍</button>
-
-<div id="love" class="hidden">
-    <p style="margin-top:25px;">
-    Kırıldıysan özür dilerim.  
-    Seni üzmek hiç istemedim.  
+<div id="celebration">
+    <h1>🎉 4. Yılımız Kutlu Olsun 🎉</h1>
+    <p>
+    Seni sevmek hâlâ en güzel alışkanlığım.<br>
+    İyi ki varsın, iyi ki biz.
     </p>
-
-    <h2>Seni çok seviyorum</h2>
-    <div class="heart">❤️</div>
-</div>
-
 </div>
 
 <script>
-function showLove() {
-    document.getElementById("love").classList.remove("hidden");
+function startLove() {
+    document.getElementById("celebration").style.display = "block";
+
+    // Panda yağmuru
+    for (let i = 0; i < 25; i++) {
+        let panda = document.createElement("div");
+        panda.className = "panda";
+        panda.innerHTML = "🐼";
+        panda.style.left = Math.random() * 100 + "vw";
+        panda.style.animationDuration = (6 + Math.random() * 6) + "s";
+        document.body.appendChild(panda);
+
+        setTimeout(() => panda.remove(), 12000);
+    }
+
+    // Kalp patlaması
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = (50 + Math.random() * 40 - 20) + "vw";
+        heart.style.top = "60vh";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
 }
 </script>
+
 </body>
 </html>
